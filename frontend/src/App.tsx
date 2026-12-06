@@ -1,21 +1,18 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
-
+import Header from './components/Header'
+import type { User } from './types'
 function App() {
-  const [count, setCount] = useState(0)
-
+  const[user, setUser] = useState <User | null> (null);
+  const [message, setMessage] = useState <string | null> (null);
   return (
-    <>
-      <section id="center">
-        
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <div>
+      {/* <Header user= {}/> */}
+      <Header user = {user}  onSignIn={() => setUser({name: "erfan", email:"exmaple@test.com", role: "buyer" ,photo: "https://i.pinimg.com/736x/1f/a7/7f/1fa77f299943becb856e6fb7e73481c6.jpg"}) } />
+      {message && <p>{message}</p>}
+      <button onClick={() => setMessage("Sign in was Cancelled")}>Message</button>
+      <button onClick={()=> setMessage("Something went wrong. Please try again")}>Cancelled</button>
+    </div>
   )
 }
 
