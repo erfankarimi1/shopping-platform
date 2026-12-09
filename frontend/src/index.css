@@ -1,0 +1,365 @@
+/* ==========================================================
+   1. DESIGN TOKENS
+   CSS variables ("custom properties") store the colors and sizes
+   once. Everywhere else we write var(--name), so changing a value
+   here changes it across the whole app. Keeping the palette small
+   (one accent color, a few neutrals) is a big part of what makes a
+   UI look professional and consistent.
+   ========================================================== */
+:root {
+  /* Surfaces and text */
+  --bg: #0b1020;                       /* page background: near-black navy */
+  --surface: #141a2e;                  /* header and cards: slightly lighter navy */
+  --border: rgba(255, 255, 255, 0.08); /* subtle dividers */
+  --border-strong: rgba(255, 255, 255, 0.16); /* outlines of buttons and inputs */
+  --hover-bg: rgba(255, 255, 255, 0.06);      /* quiet hover background */
+  --text: #e8ecf8;                     /* main text: off-white */
+  --text-muted: #8b95b5;               /* secondary text: grey-blue */
+
+  /* The one accent color + its soft tints */
+  --accent: #7c5cff;                   /* electric violet */
+  --accent-hover: #6b4cf0;             /* slightly deeper on hover */
+  --accent-soft: rgba(124, 92, 255, 0.14);        /* tinted fills, e.g. role badge */
+  --accent-soft-border: rgba(124, 92, 255, 0.35);
+  --accent-text: #b8a9ff;              /* accent-colored text that stays readable on dark */
+
+  /* Error colors */
+  --danger: #ff6b81;
+  --danger-bg: rgba(255, 107, 129, 0.1);
+  --danger-border: rgba(255, 107, 129, 0.35);
+  --danger-text: #ffd3da;
+
+  /* Shape, depth, motion */
+  --radius: 10px;                      /* cards, banners */
+  --radius-sm: 8px;                    /* buttons, toggle */
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --transition: 150ms ease;
+
+  /* Layout: content never gets wider than --container, and always keeps
+     --gutter of space at the screen edges (smaller on phones, see section 6). */
+  --container: 1120px;
+  --gutter: 24px;
+
+  /* The system font stack: each device uses its own native UI font. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;                  /* dark scrollbars, form controls, etc. */
+}
+
+/* ==========================================================
+   1b. LIGHT THEME (orange + white)
+   When <html> has data-theme="light" (set by App.tsx), these values
+   replace the dark ones above. Every rule below uses var(--name),
+   so the whole app switches without any other CSS changing.
+   ========================================================== */
+:root[data-theme="light"] {
+  --bg: #fffaf5;                       /* very light warm white */
+  --surface: #ffffff;                  /* header and cards: pure white */
+  --border: rgba(24, 20, 16, 0.1);
+  --border-strong: rgba(24, 20, 16, 0.2);
+  --hover-bg: rgba(24, 20, 16, 0.05);
+  --text: #1f1b16;                     /* near-black warm text */
+  --text-muted: #6b6258;               /* muted warm grey */
+
+  --accent: #ea580c;                   /* orange */
+  --accent-hover: #c2410c;             /* deeper orange on hover */
+  --accent-soft: rgba(234, 88, 12, 0.1);
+  --accent-soft-border: rgba(234, 88, 12, 0.3);
+  --accent-text: #c2410c;              /* dark enough to read on white */
+
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.07);
+  --danger-border: rgba(220, 38, 38, 0.3);
+  --danger-text: #7f1d1d;
+
+  --shadow: 0 1px 2px rgba(60, 30, 10, 0.08);
+  color-scheme: light;                 /* light scrollbars and form controls */
+}
+
+/* ==========================================================
+   2. BASE / RESET
+   ========================================================== */
+/* border-box makes width include padding and border, which is much
+   easier to reason about when building layouts. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                           /* browsers add an 8px margin by default; remove it */
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased; /* slightly crisper text on macOS */
+  /* No color transition on <body> on purpose: it made text fade in from
+     black on every page load. Switching theme is instant instead. */
+}
+
+/* ==========================================================
+   3. HEADER
+   ========================================================== */
+.site-header {
+  position: sticky;                    /* scrolls normally, then sticks to the top... */
+  top: 0;                              /* ...when it reaches 0px from the top of the screen */
+  z-index: 10;                         /* keeps it above page content while scrolling */
+
+  display: flex;                       /* puts logo and actions side by side */
+  align-items: center;                 /* centers them vertically */
+  justify-content: space-between;      /* logo far left, actions far right */
+  gap: 12px;
+  flex-wrap: wrap;                     /* safety net: on a very narrow screen, items drop to a second line instead of overflowing */
+
+  /* Vertical padding is fixed. Horizontal padding is whichever is larger:
+     the gutter, or half of the free space beside a centered --container.
+     That keeps the header content aligned with the page content on wide screens. */
+  padding: 10px max(var(--gutter), calc((100% - var(--container)) / 2));
+
+  /* A slightly see-through surface plus a blur looks polished when page
+     content scrolls underneath the sticky header. */
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);   /* a thin line instead of a heavy shadow */
+}
+
+/* Logo: a small colored square (the brand mark) followed by the name. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;                 /* never wrap the logo onto two lines */
+}
+.logo::before {
+  content: "";                         /* a pseudo-element needs content to appear */
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+/* ==========================================================
+   4. SIGNED-IN BLOCK
+   ========================================================== */
+.user-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;                        /* a flex item won't shrink below its content unless this is 0 */
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;                  /* 50% turns a square into a circle */
+  object-fit: cover;                   /* crop the photo to fill the circle without stretching */
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;                      /* don't let flexbox squash the photo on tight screens */
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;              /* stack name row above email */
+  line-height: 1.3;
+  min-width: 0;                        /* allows long text to be cut off instead of overflowing */
+  max-width: 170px;                    /* a long name/email can never push the header wider than this */
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Long text is cut with "..." instead of overflowing:
+   nowrap keeps it on one line, overflow:hidden clips the rest,
+   text-overflow:ellipsis draws the "...". */
+.user-name,
+.user-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.user-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* The small role tag, e.g. "buyer" or "seller" */
+.role-badge {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-soft-border);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;                      /* the tag keeps its shape; the name next to it is what gets cut */
+}
+
+/* ==========================================================
+   5. BUTTONS
+   ========================================================== */
+.btn {
+  font: inherit;                       /* buttons don't inherit the page font by default */
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  /* Only colors animate (150ms): calm and predictable, no movement. */
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+/* Primary: solid accent, used for "Sign in" */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Quiet outline: transparent with a border, used for "Sign out" */
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-outline:hover {
+  background: var(--hover-bg);
+}
+
+/* :focus-visible only shows when using the keyboard (Tab), not on mouse
+   clicks, so keyboard users see where they are without a ring on every click. */
+.btn:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   5b. THEME TOGGLE (square icon button)
+   ========================================================== */
+/* Groups the toggle and the sign-in / signed-in block on the right. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;                   /* keeps the actions on the right even if the header wraps */
+}
+
+.theme-toggle {
+  display: grid;                       /* grid + place-items centers the icon perfectly */
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: var(--radius-sm);     /* same corner radius as the buttons */
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+.theme-toggle:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+/* The icon is an inline SVG; sizing it here keeps it crisp at any zoom. */
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================
+   6. RESPONSIVE
+   A media query applies the rules inside it only when the screen is
+   as narrow as stated. Instead of repeating padding rules, the
+   narrower screens just change --gutter and the header/banner follow.
+   ========================================================== */
+
+/* Small tablets and phones (700px and below): the name, role tag and
+   email no longer fit next to the logo, so hide them and keep only
+   the photo + Sign out. */
+@media (max-width: 700px) {
+  .user-text {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 14px;
+  }
+}
+
+/* Phones (480px and below): smaller logo, buttons and toggle so that
+   logo + theme toggle + "Sign in With Google" fit on ONE line. */
+@media (max-width: 480px) {
+  :root {
+    --gutter: 10px;
+  }
+  .site-header {
+    gap: 8px;
+  }
+  .logo {
+    font-size: 0.85rem;
+  }
+  .logo::before {
+    display: none;                     /* drop the brand mark to save space */
+  }
+  .btn {
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+  .user-block,
+  .header-actions {
+    gap: 8px;
+  }
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Tiny phones (340px and below, e.g. 320px): shrink a little more. */
+@media (max-width: 340px) {
+  :root {
+    --gutter: 8px;
+  }
+  .logo {
+    font-size: 0.8rem;
+  }
+  .btn {
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+}
