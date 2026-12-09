@@ -1,23 +1,40 @@
-import { profile } from "node:console";
-import { access } from "node:fs";
-import User from "../models/User.js";
-import passport, { type Profile } from "passport";
-import { Strategy as GoogleStrategy, type VerifyCallback } from "passport-google-oauth20";
+import Router from "express"
+import passport from "passport"
 
-passport.use(
-    new GoogleStrategy({
-       clientID: process.env.GOOGLE_CLIENT_ID as string,
-       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-       callbackURL: "http://localhost:3001/auth/google/callback"
+const router = Router();
 
-    },
-     async ( accessToken: string, refreshToken: string , profile: Profile, done:VerifyCallback) => {
-            // we gonna find and create user here, later
-        const existingUser = await User.findOne({
-                googleId: profile.id
-            })
+router.get("/google", passport.authenticate("google",{scope: ["profile", "email"]}))
+
+router.get("/google/callback", (req, res, next) => {
+    if(req.query.error === "access_denied"){
+        res.redirect("http://localhost:5173/?error=cancelled"); return
+    }
+    next()
+} ,passport.authenticate("google", 
+        {
+            successRedirect: "http://localhost:5173", 
+            failureRedirect: "http://localhost:5173/?error=signin_failed"
+            
+        } 
+        ))
+
+router.get("/me", (req, res) => {
+    const user = req.user;
+    
+    if(!user){
+        res.status(401).json({error: "Not signed in"})
+        return;
+    }
+    res.status(200).json(user);
+} )
+
+router.post("/logout", (req, res, next) => {
+    req.logout((err) => {
+        if(err){
+            next(err)
+            return;
         }
-    ))
-
-)
-
+        res.json({Message : "Signed Out"})
+    })
+})
+export default router;

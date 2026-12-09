@@ -1,10 +1,33 @@
 import express from "express"
 import "dotenv/config"
 import mongoose from "mongoose";
+import session from "express-session";
+import passport from "passport";
+import authRouter from "./routes/auth.js"
+import Router from "express"
+import "./config/passport.js"
+import cors from "cors"
+
+
+
 
 const PORT = process.env.PORT;
-
 const app = express();
+app.use(cors({origin: "http://localhost:5173" , credentials: true}))
+
+const router = Router();
+
+app.use(
+    session( 
+       { secret: process.env.SESSION_SECRET as string,
+         resave: false,
+         saveUninitialized: false 
+        }))
+
+app.use(passport.initialize())
+app.use(passport.session())
+
+app.use("/auth", authRouter)
 
 app.get("/health", (req,res) => {
     res.json({ status: "ok"})
@@ -17,4 +40,6 @@ app.listen(PORT , () => {
     console.log(`Server is running on ${PORT} `);
 });
 }
+
+
 start();

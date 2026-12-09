@@ -1,0 +1,33 @@
+/* ==========================================================
+   MESSAGE BANNER (under the header)
+   "banner" is the shared look. "banner-info" and "banner-error"
+   only change the colors, so we don't repeat the common rules.
+   ========================================================== */
+.banner {
+  /* Same width rule as the header content: never wider than --container,
+     and always --gutter away from the screen edges, so the two line up. */
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  margin: 16px auto 0;                 /* "auto" on left/right centers the banner */
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left-width: 3px;              /* a thicker left edge acts as a colored "status stripe" */
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Calm style: accent-colored stripe */
+.banner-info {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+/* Error style: red-tinted background and border */
+.banner-error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  border-left-color: var(--danger);
+  color: var(--danger-text);           /* readable on the red tint in both themes */
+}
