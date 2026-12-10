@@ -1,4 +1,5 @@
 import type { User } from "../types";
+import { Link } from "react-router-dom";
 interface HeaderProps {
     user : User | null;
     onSignIn: () => void ;
@@ -10,11 +11,12 @@ export default function Header({user, onSignIn, onSignOut, theme, onToggleTheme}
     return(
         <header className="site-header">
           {/* Left side: the shop name / logo text */}
-          <span className="logo">Shopping Platform</span>
+         <Link to="/"><span className="logo">Shopping Platform</span></Link>
 
           {/* Right side: theme toggle + either the signed-in block or the sign-in button */}
           <div className="header-actions">
           {/* Shows the icon of the mode you will switch TO (sun in dark mode, moon in light mode) */}
+          <Link to="/become-seller">Become a Seller</Link>
           <button
             className="theme-toggle"
             onClick={onToggleTheme}

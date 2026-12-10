@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import Header from './components/Header'
 import type { User } from './types'
+import { Route, Routes } from 'react-router-dom'
+import BecomeSeller from './components/BecomeSeller'
+import Home from './components/Home'
 function App() {
   const[user, setUser] = useState <User | null> (null);
   const [message, setMessage] = useState <string | null> (null);
@@ -62,6 +65,11 @@ function App() {
           {message}
         </p>
       )}
+
+      <Routes>
+        <Route path='/' element={<Home/>}/>
+        <Route path="/become-seller" element={<BecomeSeller/>}/>
+      </Routes>
       
     </div>
   )
