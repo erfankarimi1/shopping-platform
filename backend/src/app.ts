@@ -10,9 +10,10 @@ import cors from "cors"
 import { FRONTEND_URL } from "./routes/auth.js";
 
 
-
+const isProduction = process.env.NODE_ENV === "production";
 const PORT = process.env.PORT;
 const app = express();
+app.set("trust proxy", 1);
 app.disable("x-powered-by");
 app.use(cors({origin: FRONTEND_URL , credentials: true}))
 
@@ -22,7 +23,8 @@ app.use(
     session( 
        { secret: process.env.SESSION_SECRET as string,
          resave: false,
-         saveUninitialized: false 
+         saveUninitialized: false, 
+         cookie: {secure: isProduction , sameSite: isProduction ? "none" : "lax"}
         }))
 
 app.use(passport.initialize())
