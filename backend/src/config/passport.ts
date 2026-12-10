@@ -1,13 +1,13 @@
 import passport, { type Profile } from "passport";
 import { Strategy as GoogleStrategy, type VerifyCallback } from "passport-google-oauth20";
 import User from "../models/User.js";
-
+const BACKEND_URL = process.env.BACKEND_URL;
 
 passport.use(
     new GoogleStrategy({
        clientID: process.env.GOOGLE_CLIENT_ID as string,
        clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-       callbackURL: "http://localhost:3001/auth/google/callback"
+       callbackURL: `${BACKEND_URL}/auth/google/callback`
 
     },
      async ( accessToken: string, refreshToken: string , profile: Profile, done:VerifyCallback) => {
