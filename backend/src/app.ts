@@ -13,6 +13,7 @@ import cors from "cors"
 
 const PORT = process.env.PORT;
 const app = express();
+app.disable("x-powered-by");
 app.use(cors({origin: "http://localhost:5173" , credentials: true}))
 
 const router = Router();
@@ -42,4 +43,7 @@ app.listen(PORT , () => {
 }
 
 
-start();
+start().catch((err) => {
+    console.error("Filed to start", err)
+    process.exit(1);
+});

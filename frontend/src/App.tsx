@@ -42,7 +42,9 @@ function App() {
       const data = await response.json();
       setUser(data);
         }
-    fetchUser()
+    fetchUser().catch((err) => {
+      console.error("Could not check sign in ", err)
+    })
   }, []
   )
  const handleSignIn = () => {
