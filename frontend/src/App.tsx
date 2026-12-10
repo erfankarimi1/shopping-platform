@@ -50,7 +50,7 @@ function App() {
   }, []
   )
  const handleSignIn = () => {
-  window.location.href = `${API_URL}/auth/google`
+  window.location.href = `${API_URL}/auth/google?returnTo=${window.location.pathname}`
  }
  const handleSignOut = async () => {
        await fetch(`${API_URL}/auth/logout`,{
