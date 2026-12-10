@@ -4,7 +4,7 @@ import mongoose from "mongoose";
     name: {type: String, required: true},
     googleId: {type: String, required: true, unique:true},
     email: {type: String, required: true},
-    role: {type: String, enum:["buyer","seller"]},
+    role: {type: String, enum:["buyer","seller"], default:"buyer"},
     photo:{type: String}
 })
 
