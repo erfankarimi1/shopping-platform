@@ -1,19 +1,20 @@
 import Router from "express"
 import passport from "passport"
 
+export const FRONTEND_URL = process.env.FRONTEND_URL;
 const router = Router();
 
 router.get("/google", passport.authenticate("google",{scope: ["profile", "email"]}))
 
 router.get("/google/callback", (req, res, next) => {
     if(req.query.error === "access_denied"){
-        res.redirect("http://localhost:5173/?error=cancelled"); return
+        res.redirect(`${FRONTEND_URL}/?error=cancelled`); return
     }
     next()
 } ,passport.authenticate("google", 
         {
-            successRedirect: "http://localhost:5173", 
-            failureRedirect: "http://localhost:5173/?error=signin_failed"
+            successRedirect: FRONTEND_URL, 
+            failureRedirect: `${FRONTEND_URL}/?error=signin_failed`
             
         } 
         ))

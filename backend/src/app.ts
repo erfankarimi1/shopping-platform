@@ -7,14 +7,14 @@ import authRouter from "./routes/auth.js"
 import Router from "express"
 import "./config/passport.js"
 import cors from "cors"
-
+import { FRONTEND_URL } from "./routes/auth.js";
 
 
 
 const PORT = process.env.PORT;
 const app = express();
 app.disable("x-powered-by");
-app.use(cors({origin: "http://localhost:5173" , credentials: true}))
+app.use(cors({origin: FRONTEND_URL , credentials: true}))
 
 const router = Router();
 

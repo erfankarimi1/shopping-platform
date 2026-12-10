@@ -5,6 +5,8 @@ import type { User } from './types'
 import { Route, Routes } from 'react-router-dom'
 import BecomeSeller from './components/BecomeSeller'
 import Home from './components/Home'
+
+const API_URL = import.meta.env.VITE_API_URL;
 function App() {
   const[user, setUser] = useState <User | null> (null);
   const [message, setMessage] = useState <string | null> (null);
@@ -34,7 +36,7 @@ function App() {
     }
 
       async function fetchUser(){
-        const response = await fetch("http://localhost:3001/auth/me" , {credentials: "include"})
+        const response = await fetch(`${API_URL}/auth/me` , {credentials: "include"})
 
         if(!response.ok){
           return;
@@ -48,10 +50,10 @@ function App() {
   }, []
   )
  const handleSignIn = () => {
-  window.location.href = "http://localhost:3001/auth/google"
+  window.location.href = `${API_URL}/auth/google`
  }
  const handleSignOut = async () => {
-       await fetch("http://localhost:3001/auth/logout",{
+       await fetch(`${API_URL}/auth/logout`,{
         method: "POST",
         credentials: "include",
        })
