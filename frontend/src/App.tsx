@@ -6,8 +6,8 @@ import { Route, Routes } from 'react-router-dom'
 import BecomeSeller from './components/BecomeSeller'
 import Home from './components/Home'
 import CreateShop from './components/CreateShop'
+import { API_URL } from './config'
 
-const API_URL = import.meta.env.VITE_API_URL;
 function App() {
   const[user, setUser] = useState <User | null> (null);
   const [message, setMessage] = useState <string | null> (null);

@@ -1,6 +1,6 @@
 import { useState, type SyntheticEvent} from "react"
 // import { Shop } from "../types"
-
+import { API_URL } from "../config";
 
 export default function CreateShop(){
     const [shopName, setShopName] = useState ("");
@@ -9,13 +9,15 @@ export default function CreateShop(){
     const [nameError, setNameError] = useState("");
     const [categoryError, setCategoryError] = useState("");
     const [descriptionError, setDescriptionError] = useState("");
-
-    function handleOnSubmit(event: SyntheticEvent){
+    const [submitError, setSubmitError] = useState ("");
+    const [successMessage, setSuccessMessage] = useState("");
+  const handleOnSubmit = async (event: SyntheticEvent) => {
         event.preventDefault();
         setNameError("")
         setCategoryError("")
         setDescriptionError("")
-
+        setSubmitError("")
+        setSuccessMessage("");
         if(shopName === ""){
             setNameError("Please enter a Shop name")
             return;
@@ -34,6 +36,19 @@ export default function CreateShop(){
             return;
         }
         console.log(shopName,shopDescription,shopCategory)
+        const response = await fetch(`${API_URL}/shops`, 
+            {method:"POST",
+            credentials: "include",
+            headers:{"Content-Type": "application/json"},
+            body: JSON.stringify({name: shopName, description:shopDescription, category:shopCategory})
+        }
+            )
+        if(!response.ok){
+            const data = await response.json();
+            setSubmitError(data.error)
+            return;
+        }
+        setSuccessMessage("Your Shop was Created")
     }
     return (
         <div className="page form-card">
@@ -81,6 +96,8 @@ export default function CreateShop(){
             {categoryError && <p className="field-error" role="alert">{categoryError}</p>}
             </div>
             <button className="btn btn-primary btn-block" type="submit">Create Shop</button>
+            {submitError && <p className="field-error" role="alert">{submitError}</p>}
+            {successMessage && <p className="field-success" role="status">{successMessage}</p>}
             </form>
         </div>
     )
