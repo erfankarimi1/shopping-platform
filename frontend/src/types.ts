@@ -7,3 +7,11 @@ export interface User  {
     photo?: string;
     role?: Role
 }
+export interface Shop{
+    name: string;
+    description?: string;
+    category: string;
+    owner: string;
+    _id: string;
+
+}

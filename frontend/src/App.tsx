@@ -5,6 +5,7 @@ import type { User } from './types'
 import { Route, Routes } from 'react-router-dom'
 import BecomeSeller from './components/BecomeSeller'
 import Home from './components/Home'
+import CreateShop from './components/CreateShop'
 
 const API_URL = import.meta.env.VITE_API_URL;
 function App() {
@@ -73,6 +74,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Home/>}/>
         <Route path="/become-seller" element={<BecomeSeller/>}/>
+        <Route path="/CreateShop" element={<CreateShop/>}/>
       </Routes>
       
     </div>
