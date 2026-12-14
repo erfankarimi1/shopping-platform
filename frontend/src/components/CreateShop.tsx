@@ -14,6 +14,7 @@ export default function CreateShop(){
         event.preventDefault();
         setNameError("")
         setCategoryError("")
+        setDescriptionError("")
 
         if(shopName === ""){
             setNameError("Please enter a Shop name")
