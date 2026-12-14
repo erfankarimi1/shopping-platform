@@ -8,6 +8,7 @@ export default function CreateShop(){
     const [shopCategory, setShopCategory] = useState("");
     const [nameError, setNameError] = useState("");
     const [categoryError, setCategoryError] = useState("");
+    const [descriptionError, setDescriptionError] = useState("");
 
     function handleOnSubmit(event: SyntheticEvent){
         event.preventDefault();
@@ -25,6 +26,10 @@ export default function CreateShop(){
         if(shopCategory === "")
         {
             setCategoryError("Please choose a Category")
+            return;
+        }
+        if(shopDescription.length > 300){
+            setDescriptionError("Shop Description must be up to 300 characters or fewer !")
             return;
         }
         console.log(shopName,shopDescription,shopCategory)
@@ -50,7 +55,11 @@ export default function CreateShop(){
             <input type="text" className="input shop-description" placeholder="Describe your Shop here"
                    id="shop-description-input"
                    value={shopDescription} 
-                   onChange={(e) => setShopDescription(e.target.value)}/>
+                   onChange={(e) => setShopDescription(e.target.value)}
+                   maxLength={300}
+                   />
+            <p className="field-hint">{300 - shopDescription.length} Characters left</p>
+            {descriptionError && <p className="field-error" role="alert">{descriptionError}</p>}
             </div>
             <div className="field">
             <label htmlFor="shop-category">Category</label>
