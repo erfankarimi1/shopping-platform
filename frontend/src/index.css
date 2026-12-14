@@ -603,3 +603,125 @@ select.input {
     padding: 20px;
   }
 }
+
+/* ==========================================================
+   9. CHIPS (checkbox groups) AND CREATE PRODUCT
+   Each checkbox is a clickable "chip". The real <input> stays in the page
+   (so the keyboard and screen readers still work) but is hidden visually;
+   the chip itself shows the checked state with :has(:checked).
+   ========================================================== */
+.form-card-wide {
+  max-width: 720px;
+}
+.field-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;                /* fully rounded pill */
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.chip:hover {
+  border-color: var(--accent-soft-border);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.chip:active {
+  transform: translateY(0) scale(0.97);
+}
+/* Visually hidden, but still focusable and announced by screen readers. */
+.chip-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+/* Selected: tinted accent fill, accent border, check mark before the text. */
+.chip:has(.chip-input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.chip:has(.chip-input:checked) .chip-text::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Keyboard focus ring (Tab), not shown on mouse clicks. */
+.chip:has(.chip-input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Color swatch dot. The color comes from the --swatch variable set per color below. */
+.chip-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--swatch, var(--border-strong));
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.45);   /* keeps White and Cream visible on any background */
+}
+.chip[data-color="Black"] { --swatch: #111827; }
+.chip[data-color="White"] { --swatch: #ffffff; }
+.chip[data-color="Red"] { --swatch: #ef4444; }
+.chip[data-color="Green"] { --swatch: #22c55e; }
+.chip[data-color="Blue"] { --swatch: #3b82f6; }
+.chip[data-color="Yellow"] { --swatch: #facc15; }
+.chip[data-color="Orange"] { --swatch: #f97316; }
+.chip[data-color="Pink"] { --swatch: #f472b6; }
+.chip[data-color="Navy"] { --swatch: #1e3a8a; }
+.chip[data-color="Brown"] { --swatch: #92400e; }
+.chip[data-color="Beige"] { --swatch: #e8d9b5; }
+.chip[data-color="WineRed"] { --swatch: #722f37; }
+.chip[data-color="Coffee"] { --swatch: #6f4e37; }
+.chip[data-color="Gray"] { --swatch: #9ca3af; }
+.chip[data-color="Purple"] { --swatch: #a855f7; }
+.chip[data-color="Silver"] { --swatch: #cbd5e1; }
+.chip[data-color="Gold"] { --swatch: #d4af37; }
+.chip[data-color="Khaki"] { --swatch: #c3b091; }
+.chip[data-color="Cream"] { --swatch: #fff5d6; }
+.chip[data-color="Turquoise"] { --swatch: #2dd4bf; }
+.chip[data-color="Olive"] { --swatch: #708238; }
+.chip[data-color="Burgundy"] { --swatch: #800020; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip { transition: none; }
+  .chip:hover { transform: none; }
+}
+@media (max-width: 480px) {
+  .chip {
+    padding: 7px 12px;
+    font-size: 0.8125rem;
+  }
+}

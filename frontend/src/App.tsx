@@ -7,6 +7,7 @@ import BecomeSeller from './components/BecomeSeller'
 import Home from './components/Home'
 import CreateShop from './components/CreateShop'
 import { API_URL } from './config'
+import { CreateProduct } from './components/CreateProduct'
 
 function App() {
   const[user, setUser] = useState <User | null> (null);
@@ -75,6 +76,8 @@ function App() {
         <Route path='/' element={<Home/>}/>
         <Route path="/become-seller" element={<BecomeSeller/>}/>
         <Route path="/CreateShop" element={<CreateShop/>}/>
+        <Route path="/CreateProduct" element={<CreateProduct/>}/>
+        
       </Routes>
       
     </div>

@@ -1,0 +1,3 @@
+export const categories = ["Home & Kitchen", "Beauty & Skincare", "Jewelry & Accessories", "Electronics", "Women Bags & Shoes", "Baby & Motherhood","Phone & Accessories","Men's Underware & Sleepwear","Men's Clothing","Women Clothing","Men's Bags & Shoes"];
+export const colors = ["Black", "White", "Red", "Green", "Blue", "Yellow", "Orange", "Pink", "Navy", "Brown", "Beige", "WineRed", "Coffee", "Gray", "Purple", "Silver", "Gold", "Khaki", "Cream", "Turquoise", "Olive", "Burgundy"];
+export const clothesSizes = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];

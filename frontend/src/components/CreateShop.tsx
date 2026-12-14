@@ -88,7 +88,7 @@ export default function CreateShop(){
                 <option value="Women Bags & Shoes">Women Bags & Shoes</option>
                 <option value="Baby & Motherhood">Baby & Motherhood</option>
                 <option value="Phone & Accessories">Phone & Accessories</option>
-                <option value="Men's Underware & Sleep">Men's Underware & Sleep</option>
+                <option value="Men's Underware & Sleepwear">Men's Underware & Sleepwear</option>
                 <option value="Men's Clothing">Men's Clothing</option>
                 <option value="Women Clothing">Women Clothing</option>
                 <option value="Men's Bags & Shoes">Men's Bags & Shoes</option>

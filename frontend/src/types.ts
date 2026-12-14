@@ -14,5 +14,15 @@ export interface Shop{
     owner: string;
     photo?: string;
     _id: string;
-
+}
+export interface Product{
+    name: string;
+    price: number;
+    description: string;
+    color? : string;
+    size? : string;
+    category: string;
+    _id: string;
+    shop: string;
+    stock: number;
 }
