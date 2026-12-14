@@ -12,6 +12,7 @@ export interface Shop{
     description?: string;
     category: string;
     owner: string;
+    photo?: string;
     _id: string;
 
 }

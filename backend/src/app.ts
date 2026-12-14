@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import session from "express-session";
 import passport from "passport";
 import authRouter from "./routes/auth.js"
+import shopRouter from "./routes/shops.js"
 import Router from "express"
 import "./config/passport.js"
 import cors from "cors"
@@ -31,7 +32,8 @@ app.use(passport.initialize())
 app.use(passport.session())
 
 app.use("/auth", authRouter)
-
+app.use(express.json());
+app.use("/shops", shopRouter)
 app.get("/health", (req,res) => {
     res.json({ status: "ok"})
 });
