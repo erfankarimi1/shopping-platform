@@ -38,6 +38,9 @@ export default function Header({user, onSignIn, onSignOut, theme, onToggleTheme}
           </button>
           {user ? (
             <div className="user-block">
+              {/* style: Add Product moved out of .user-text (hidden on phones) to the front of the user block, so sellers always see it. Same condition and same Link, only class names added. */}
+              {user.role === "seller" && (
+                <Link to="/CreateProduct" className="add-product-link"> <button className="add-product-btn">Add Product</button></Link>)}
               <img className="avatar" src={user.photo} alt="profile-photo" referrerPolicy="no-referrer" width={40} height={40}/>
               {/* Name and email stacked; this whole block is hidden on small screens */}
               <div className="user-text">
