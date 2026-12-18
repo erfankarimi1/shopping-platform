@@ -10,7 +10,7 @@ useEffect(() => {
         const data = await response.json();
         setProducts(data);
     }
-    fetchProducts();
+   void fetchProducts();
 }, []);
 
     // style: 3D tilt. The pointer position inside the card is turned into two small rotation angles
